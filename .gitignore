@@ -1,0 +1,11 @@
+# Backup
+*.bak
+*~
+
+# File temporanei
+*.swp
+*.tmp
+
+# File generati
+result
+result-*

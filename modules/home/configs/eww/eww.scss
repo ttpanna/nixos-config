@@ -1,0 +1,106 @@
+* {
+  all: unset;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 12px;
+}
+
+window {
+  background-color: transparent;
+}
+
+.panel {
+  background-color: #1e1e2e;
+  color: #cdd6f4;
+  border: 1px solid #45475a;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.header {
+  padding-bottom: 8px;
+  border-bottom: 1px solid #45475a;
+}
+
+.title {
+  color: #cba6f7;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.tag {
+  color: #89b4fa;
+  font-size: 10px;
+}
+
+.section-title {
+  color: #89b4fa;
+  font-weight: bold;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.module {
+  background-color: #181825;
+  border: 1px solid #313244;
+  border-radius: 7px;
+  padding: 10px;
+}
+
+.module-title {
+  color: #cba6f7;
+  font-weight: bold;
+}
+
+.green {
+  color: #a6e3a1;
+}
+
+.red {
+  color: #f38ba8;
+}
+
+.blue {
+  color: #89b4fa;
+}
+
+.muted {
+  color: #a6adc8;
+  font-size: 10px;
+}
+
+.footer {
+  padding-top: 8px;
+  border-top: 1px solid #45475a;
+}
+.mute-button {
+  background-color: #313244;
+  color: #cdd6f4;
+  border: 1px solid #45475a;
+  border-radius: 8px;
+  padding: 2px 5px;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 11px;
+}
+scale {
+  min-width: 180px;
+  min-height: 20px;
+}
+
+scale trough {
+  background-color: #313244;
+  border-radius: 10px;
+  min-height: 6px;
+}
+
+scale highlight {
+  background-color: #89b4fa;
+  border-radius: 10px;
+}
+
+scale slider {
+  background-color: #cba6f7;
+  border: 2px solid #1e1e2e;
+  min-width: 14px;
+  min-height: 14px;
+  border-radius: 50%;
+}
