@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
 {
   programs.silentSDDM = {
@@ -7,4 +7,8 @@
   };
 
   services.displayManager.sddm.wayland.enable = lib.mkForce true;
+
+  environment.systemPackages = [
+    pkgs.kdePackages.qtmultimedia
+  ];
 }
