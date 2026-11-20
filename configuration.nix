@@ -2,15 +2,10 @@
 { config, lib, pkgs, ... }:
 
 {
-  imports = [
+    imports = [
     ./hardware-configuration.nix
-    ./modules/system/networking.nix
-    ./modules/system/bluetooth.nix
-    ./modules/system/audio.nix
-    ./modules/system/hyprland.nix
-    ./modules/system/sddm.nix
-    ./modules/system/desktop.nix
-  ];
+    ./modules/system
+    ]; 
 
   # Swap
   swapDevices = [
