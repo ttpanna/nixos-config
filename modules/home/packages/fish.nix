@@ -21,10 +21,17 @@
     '';
 
     shellAliases = {
-      nrs = "sudo nixos-rebuild switch";
+      nrs = "sudo nixos-rebuild switch --flake /etc/nixos#ideapad";
       cdnconf = "cd /etc/nixos";
       cdhconf = "cd ~/.config/hypr";
       cdewconf = "cd ~/.config/eww";
+      nstatus = "sudo git -C /etc/nixos status";
+      nadd = "sudo git -C /etc/nixos add -A";
+      ncommit = "sudo git -C /etc/nixos commit";
+      npush = "sudo git -C /etc/nixos push";
+      npull = "sudo git -C /etc/nixos pull";
+      nlog = "sudo git -C /etc/nixos log --oneline";
+      ndiff = "sudo git -C /etc/nixos diff";   
     };
   };
 }

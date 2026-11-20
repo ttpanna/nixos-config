@@ -12,6 +12,8 @@
     nerd-fonts.jetbrains-mono
     pavucontrol
     grim
+    python3
+    nodejs
     (thunar.override {
       thunarPlugins = [
         thunar-archive-plugin
