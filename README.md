@@ -1,7 +1,6 @@
-
 # Configurazione NixOS
 
-La mia configurazione personale di NixOS per il mio Lenovo IdeaPad.
+Configurazione personale di NixOS per Lenovo IdeaPad.
 
 ## Sistema
 
@@ -13,6 +12,9 @@ La mia configurazione personale di NixOS per il mio Lenovo IdeaPad.
 - Eww
 - Fish
 - Kitty
+- Neovim
+- Python
+- Node.js
 
 ## Struttura del repository
 
@@ -20,12 +22,13 @@ La mia configurazione personale di NixOS per il mio Lenovo IdeaPad.
 - `flake.nix` — Configurazione dei Flakes
 - `flake.lock` — Versioni bloccate delle dipendenze
 - `hardware-configuration.nix` — Configurazione specifica dell'hardware
-- `home.nix` — Configurazione di Home Manager
+- `home.nix` — Configurazione principale di Home Manager
 - `modules/system/` — Moduli di sistema
 - `modules/home/` — Moduli di Home Manager
+- `modules/home/packages/` — Gestione dei pacchetti e delle applicazioni
 - `modules/home/configs/` — Configurazioni delle applicazioni
 
-## Comandi utili
+## Comandi NixOS
 
 Verificare la configurazione:
 
@@ -42,6 +45,12 @@ sudo nixos-rebuild dry-build --flake /etc/nixos#ideapad
 Applicare la configurazione:
 
 ```bash
+nrs
+```
+
+Il comando `nrs` esegue:
+
+```bash
 sudo nixos-rebuild switch --flake /etc/nixos#ideapad
 ```
 
@@ -51,7 +60,32 @@ Aggiornare le dipendenze dei Flakes:
 sudo nix flake update /etc/nixos
 ```
 
+## Alias Git
+
+Gli alias Fish permettono di gestire rapidamente il repository `/etc/nixos`.
+
+| Alias | Funzione |
+|---|---|
+| `nstatus` | Stato del repository |
+| `nadd` | Aggiunge tutte le modifiche |
+| `ncommit` | Crea un commit |
+| `npush` | Pubblica su GitHub |
+| `npull` | Scarica gli aggiornamenti |
+| `nlog` | Cronologia dei commit |
+| `ndiff` | Mostra le differenze |
+
+Esempio di procedura:
+
+```bash
+nstatus
+nadd
+ncommit -m "Descrizione delle modifiche"
+npush
+```
+
 ## Note
 
-I valori `system.stateVersion` e `home.stateVersion` sono mantenuti intenzionalmente e non devono essere modificati durante i normali aggiornamenti.
+- `system.stateVersion` e `home.stateVersion` sono mantenuti intenzionalmente e non devono essere modificati durante i normali aggiornamenti.
+- I pacchetti personali sono gestiti tramite Home Manager.
+- La configurazione è versionata con Git e sincronizzata con GitHub.
 
