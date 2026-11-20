@@ -9,12 +9,12 @@
 
     settings = {
       "LoginScreen" = {
-        background = "dark-waves.jpg";
+        background = "sddm-dark-waves.jpg";
         use-background-color = false;
       };
 
       "LockScreen" = {
-        background = "dark-waves.jpg";
+        background = "sddm-dark-waves.jpg";
         use-background-color = false;
       };
     };
