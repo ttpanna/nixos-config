@@ -4,6 +4,8 @@
   services.xserver.enable = true;
   services.xserver.xkb.layout = "it";
 
+  services.desktopManager.plasma6.enable = true;
+
   services.printing.enable = true;
   services.libinput.enable = true;
 
@@ -19,3 +21,4 @@
 
   services.openssh.enable = true;
 }
+
