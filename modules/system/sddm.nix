@@ -1,20 +1,10 @@
-{ config, pkgs, ... }:
+{ lib, ... }:
 
 {
-  environment.systemPackages = [
-    (pkgs.catppuccin-sddm.override {
-      flavor = "mocha";
-      accent = "mauve";
-      font = "Noto Sans";
-      fontSize = "10";
-      background = ../../sddm-background.png; 
-      loginBackground = true;
-    })
-  ];
-
-  services.displayManager.sddm = {
+  programs.silentSDDM = {
     enable = true;
-    wayland.enable = true;
-    theme = "catppuccin-mocha-mauve";
+    theme = "catppuccin-mocha";
   };
+
+  services.displayManager.sddm.wayland.enable = lib.mkForce true;
 }

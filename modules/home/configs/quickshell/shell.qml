@@ -1,6 +1,7 @@
 
 import Quickshell
 import QtQuick
+import Quickshell.Hyprland
 
 PanelWindow {
     id: root
@@ -42,27 +43,48 @@ PanelWindow {
                 spacing: 12
 
                 Repeater {
-                    model: 4
+    model: Hyprland.workspaces
 
-                    Rectangle {
-                        required property int index
+    delegate: Rectangle {
+        required property var modelData
 
-                        width: 25
-                        height: 25
-                        radius: 9
-                        color: index === 0 ? "#cba6f7" : "#313244"
+        width: 30
+        height: 30
+        radius: 10
 
-                        Text {
-                            anchors.centerIn: parent
-                            text: index + 1
-                            color: index === 0 ? "#181825" : "#cdd6f4"
-                            font.pixelSize: 12
-                            font.bold: true
-                        }
-                    }
-                }
+        color: modelData.isActive
+            ? "#cba6f7"
+            : "#313244"
+
+        Behavior on color {
+            ColorAnimation {
+                duration: 180
             }
+        }
 
+        Text {
+            anchors.centerIn: parent
+
+            text: modelData.id
+            color: modelData.isActive
+                ? "#181825"
+                : "#cdd6f4"
+
+            font.pixelSize: 12
+            font.bold: true
+        }
+
+        MouseArea {
+            anchors.fill: parent
+
+            onClicked: {
+                Hyprland.dispatch(
+                    "workspace " + modelData.id
+                )
+            }
+        }
+    }
+}                       
             Item {
                 width: 1
                 height: 1
