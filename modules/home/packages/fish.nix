@@ -28,8 +28,8 @@
       nstatus = "sudo git -C /etc/nixos status";
       nadd = "sudo git -C /etc/nixos add -A";
       ncommit = "sudo git -C /etc/nixos commit";
-      npush = "sudo git -C /etc/nixos push";
-      npull = "sudo git -C /etc/nixos pull";
+      npush = "sudo env SSH_AUTH_SOCK=$SSH_AUTH_SOCK GIT_SSH_COMMAND='ssh -o UserKnownHostsFile=/home/giovaku/.ssh/known_hosts' git -C /etc/nixos push";
+npull = "sudo env SSH_AUTH_SOCK=$SSH_AUTH_SOCK GIT_SSH_COMMAND='ssh -o UserKnownHostsFile=/home/giovaku/.ssh/known_hosts' git -C /etc/nixos pull";  
       nlog = "sudo git -C /etc/nixos log --oneline";
       ndiff = "sudo git -C /etc/nixos diff";   
     };
