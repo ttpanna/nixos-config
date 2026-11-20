@@ -1,5 +1,11 @@
 { ... }:
 
 {
-  programs.quickshell.enable = true;
+  programs.quickshell = {
+    enable = true;
+
+    activeConfig = "dynamic";
+
+    configs.dynamic = ../configs/quickshell;
+  };
 }
