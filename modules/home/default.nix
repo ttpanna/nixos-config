@@ -10,5 +10,7 @@
     ./packages/hyprland.nix
     ./packages/kitty.nix
     ./packages/vscodium.nix
+    ./packages/quickshell.nix
+    ./packages/quickshell.nix
   ];
 }
