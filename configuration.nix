@@ -57,9 +57,7 @@
   };
 
   # Pacchetti di sistema
-  environment.systemPackages = with pkgs; [
-    neovim
-  ];
+  environment.systemPackages = with pkgs; [];
 
   # Versione del sistema: NON modificare
   system.stateVersion = "26.05";
