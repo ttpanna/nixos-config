@@ -7,9 +7,11 @@ Configurazione personale di NixOS per Lenovo IdeaPad.
 - NixOS Unstable
 - Nix Flakes
 - Home Manager
+- KDE Plasma 6
 - Hyprland
 - Waybar
 - Eww
+- Quickshell
 - Fish
 - Kitty
 - Neovim
@@ -21,12 +23,15 @@ Configurazione personale di NixOS per Lenovo IdeaPad.
 - `configuration.nix` — Configurazione principale del sistema
 - `flake.nix` — Configurazione dei Flakes
 - `flake.lock` — Versioni bloccate delle dipendenze
-- `hardware-configuration.nix` — Configurazione specifica dell'hardware
+- `hosts/ideapad/` — Configurazione specifica dell'host e hardware
 - `home.nix` — Configurazione principale di Home Manager
-- `modules/system/` — Moduli di sistema
+- `modules/system/` — Moduli base, servizi e aggregatore NixOS
+- `modules/desktop/` — KDE Plasma, Hyprland e SDDM
 - `modules/home/` — Moduli di Home Manager
-- `modules/home/packages/` — Gestione dei pacchetti e delle applicazioni
+- `modules/home/programs/` — Configurazione di Kitty e VSCodium
+- `modules/home/desktop/` — Configurazione Waybar, Eww, Quickshell e Hyprland
 - `modules/home/configs/` — Configurazioni delle applicazioni
+- `assets/` — Immagini usate dalla configurazione
 
 ## Comandi NixOS
 

@@ -1,21 +1,21 @@
 
-{ config, lib, pkgs, ... }:
+{ lib, ... }:
 
 {
-    imports = [
-    ./hardware-configuration.nix
-    ./modules/system
-    ]; 
-
-  # Swap
-  swapDevices = [
-    { device = "/swapfile"; }
+  imports = [
+    ./hosts/ideapad
+    ./modules/system/imports.nix
   ];
 
-  # Nix
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  swapDevices = lib.mkForce [
+    {
+      device = "/swapfile";
+      size = 16 * 1024;
+    }
+  ];
 
-  # Home Manager
+  boot.kernelParams = [ "systemd.gpt_auto=0" ]; 
+
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
@@ -26,35 +26,6 @@
     overwriteBackup = true;
   };
 
-  # Bootloader
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-
-  # Fuso orario
-  time.timeZone = "Europe/Rome";
-
-  # Lingua e tastiera
-  i18n.defaultLocale = "it_IT.UTF-8";
-
-  console = {
-    font = "JetBrainsMono Nerd Font";
-    keyMap = "it";
-  };
-
-  # Utente
-  users.users.giovaku = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" ];
-    shell = pkgs.fish;
-    packages = with pkgs; [
-      tree
-    ];
-  };
-
-  # Pacchetti di sistema
-  environment.systemPackages = with pkgs; [];
-
-  # Versione del sistema: NON modificare
   system.stateVersion = "26.05";
 }
 
