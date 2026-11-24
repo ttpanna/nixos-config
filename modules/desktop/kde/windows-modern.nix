@@ -32,10 +32,9 @@ let
 in
 {
   config = lib.mkIf config.services.desktopManager.plasma6.enable {
-    environment.etc."systemd/user/plasma-plasmashell.service.d/50-windows-modern-systemtray.conf".text = ''
-      [Service]
-      ExecStart=
-      ExecStart=${plasmashellLauncher} --no-respawn
-    '';
+    systemd.user.services."plasma-plasmashell" = {
+      overrideStrategy = "asDropin";
+      serviceConfig.ExecStart = lib.mkForce [ "" "${plasmashellLauncher} --no-respawn" ];
+    };
   };
 }
