@@ -6,6 +6,10 @@
 
   services.desktopManager.plasma6.enable = true;
 
+  imports = [
+    ./windows-modern.nix
+  ];
+
   environment.plasma6.excludePackages = with pkgs.kdePackages; [
     aurorae
     plasma-browser-integration

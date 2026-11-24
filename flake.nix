@@ -10,18 +10,27 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    plasma-manager = {
+      url = "github:nix-community/plasma-manager/a19a2a029fa180911bd89c554dca1616e10f4c1d";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     silentSDDM = {
       url = "github:uiriansan/SilentSDDM";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   }; 
 
-    outputs = { self, nixpkgs, home-manager, silentSDDM, ... }: {
+    outputs = { self, nixpkgs, home-manager, plasma-manager, silentSDDM, ... }: {
     nixosConfigurations.ideapad = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
       modules = [
         home-manager.nixosModules.home-manager
+        ({ ... }: {
+          home-manager.sharedModules = [ plasma-manager.homeModules.plasma-manager ];
+        })
         silentSDDM.nixosModules.default
         ./configuration.nix
       ];
