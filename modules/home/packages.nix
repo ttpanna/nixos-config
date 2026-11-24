@@ -21,8 +21,8 @@
       ];
     })
     file-roller
-    opencode
     vscodium
+    pi-coding-agent
   ];
 }
 
