@@ -23,6 +23,7 @@
     file-roller
     vscodium
     pi-coding-agent
+    wl-clipboard
   ];
 }
 
