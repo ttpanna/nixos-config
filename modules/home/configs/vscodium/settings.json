@@ -1,4 +1,5 @@
 {
     "workbench.colorTheme": "Catppuccin Mocha",
-    "pendant.chatWidth": "full"
+    "pendant.chatWidth": "full",
+    "git.enableSmartCommit": true
 }

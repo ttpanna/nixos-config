@@ -41,7 +41,7 @@ local terminal    = "kitty"
 local fileManager = "thunar"
 local menu        = "hyprlauncher"
 local browser     = "firefox"
-local editor      = "nvim"
+local editor      = "codium"
 
 
 -------------------
