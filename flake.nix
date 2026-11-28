@@ -20,6 +20,10 @@
       url = "github:uiriansan/SilentSDDM";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    darkshadowshell = {
+      url = "github:shadowww-dev/DarkShadowShell";
+    };
   }; 
 
     outputs = { self, nixpkgs, home-manager, plasma-manager, silentSDDM, ... }: {

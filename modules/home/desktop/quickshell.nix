@@ -2,7 +2,7 @@
 
 {
   programs.quickshell = {
-    enable = true;
+    enable = false;
 
     activeConfig = "dynamic";
 

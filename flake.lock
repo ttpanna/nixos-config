@@ -1,5 +1,20 @@
 {
   "nodes": {
+    "darkshadowshell": {
+      "locked": {
+        "lastModified": 1795734762,
+        "narHash": "sha256-3jEmG7+hlyMoy7vUM+uW291zNrJDGqmxhtZjjvVVaMY=",
+        "owner": "shadowww-dev",
+        "repo": "DarkShadowShell",
+        "rev": "b69b9b2e53af3e227e65655374505740942970b3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "shadowww-dev",
+        "repo": "DarkShadowShell",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -63,6 +78,7 @@
     },
     "root": {
       "inputs": {
+        "darkshadowshell": "darkshadowshell",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "plasma-manager": "plasma-manager",
