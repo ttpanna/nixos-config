@@ -26,7 +26,7 @@
     };
   }; 
 
-    outputs = { self, nixpkgs, home-manager, plasma-manager, silentSDDM, ... }: {
+    outputs = { self, nixpkgs, home-manager, plasma-manager, silentSDDM, darkshadowshell, ... }: {
     nixosConfigurations.ideapad = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
@@ -36,6 +36,7 @@
           home-manager.sharedModules = [ plasma-manager.homeModules.plasma-manager ];
         })
         silentSDDM.nixosModules.default
+        darkshadowshell.nixosModules.default
         ./configuration.nix
       ];
     };

@@ -1,10 +1,6 @@
-{ inputs, ... }:
+{ ... }:
 
 {
-  imports = [
-    inputs.darkshadowshell.nixosModules.default
-  ];
-
   programs.shadows-shell = {
     enable = true;
     user = "giovaku";
