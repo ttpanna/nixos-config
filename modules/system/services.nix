@@ -1,11 +1,12 @@
 { ... }:
 
 {
-  networking.networkmanager = {
+    networking.networkmanager = {
     enable = true;
-    dns = "none"; # Impedisce allo Sky Wifi Hub di sovrascrivere il DNS con quelli DHCP
+    insertNameservers = [ "192.168.0.116" ];
   };
-  networking.nameservers = [ "192.168.0.116" ];
+  networking.nameservers = [ "192.168.0.116" "1.1.1.1" ];
+ 
 
   hardware.bluetooth.enable = true;
 
