@@ -21,6 +21,7 @@
     '';
 
     shellAliases = {
+      checkmeizu = "ssh -tt -p 8022 u0_a98@192.168.0.116 'su -c "ps -ef | grep -E \"tailscaled|AdGuardHome|syncthing\" | grep -v grep"';
       nrs = "sudo nixos-rebuild switch --flake /etc/nixos#ideapad";
       cdnconf = "cd /etc/nixos";
       cdhconf = "cd ~/.config/hypr";
