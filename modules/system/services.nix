@@ -1,12 +1,11 @@
 { ... }:
 
 {
-    networking.networkmanager = {
+  networking.networkmanager = {
     enable = true;
     insertNameservers = [ "192.168.0.116" ];
   };
   networking.nameservers = [ "192.168.0.116" "1.1.1.1" ];
- 
 
   hardware.bluetooth.enable = true;
 
@@ -29,6 +28,12 @@
   programs.fish.enable = true;
 
   services.openssh.enable = true;
+  programs.ssh = {
+    startAgent = true;
+    extraConfig = ''
+      AddKeysToAgent yes
+    '';
+  };
 
   # Tailscale (VPN mesh per accedere al Meizu e ad AdGuard anche fuori casa)
   services.tailscale.enable = true;
@@ -43,3 +48,4 @@
     openDefaultPorts = true;
   };
 }
+
