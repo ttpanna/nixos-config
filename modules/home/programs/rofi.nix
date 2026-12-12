@@ -6,7 +6,7 @@
     enable = true;
     package = pkgs.rofi;
 
-    settings.location = "center";
+    settings.location = 4;
     settings.font = "JetBrainsMono Nerd Font 11";
     settings.modes = [ "drun" ];
     settings.terminal = "kitty";
