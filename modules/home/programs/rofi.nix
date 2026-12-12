@@ -6,10 +6,10 @@
     enable = true;
     package = pkgs.rofi;
 
-    location = "center";
-    font = "JetBrainsMono Nerd Font 11";
-    modes = [ "drun" ];
-    terminal = "kitty";
+    settings.location = "center";
+    settings.font = "JetBrainsMono Nerd Font 11";
+    settings.modes = [ "drun" ];
+    settings.terminal = "kitty";
 
     settings = {
       show-icons = true;
@@ -69,6 +69,7 @@
         };
 
         element = {
+	  spacing = mkLiteral "0px";
           padding = mkLiteral "8px";
           border-radius = mkLiteral "8px";
           background-color = mkLiteral "transparent";
