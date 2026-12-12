@@ -39,7 +39,7 @@ hl.monitor({
 -- Set programs that you use
 local terminal    = "kitty"
 local fileManager = "thunar"
-local menu        = "hyprlauncher"
+local menu        = "rofi -show drun"
 local browser     = "firefox"
 local editor      = "codium"
 

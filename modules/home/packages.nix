@@ -7,7 +7,7 @@
     git
     fastfetch
     kitty
-    hyprlauncher
+    rofi-wayland
     hyprpaper
     nerd-fonts.jetbrains-mono
     pavucontrol
