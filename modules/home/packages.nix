@@ -7,7 +7,7 @@
     git
     fastfetch
     kitty
-    rofi-wayland
+    rofi
     hyprpaper
     nerd-fonts.jetbrains-mono
     pavucontrol
