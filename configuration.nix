@@ -7,14 +7,9 @@
     ./modules/system/imports.nix
   ];
 
-  swapDevices = lib.mkForce [
-    {
-      device = "/swapfile";
-      size = 16 * 1024;
-    }
-  ];
-
   boot.kernelParams = [ "systemd.gpt_auto=0" ]; 
+
+  services.xserver.xkb.layout = "it";
 
   home-manager = {
     useGlobalPkgs = true;
