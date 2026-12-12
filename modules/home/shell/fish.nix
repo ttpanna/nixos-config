@@ -29,7 +29,7 @@
       cdewconf = "cd ~/.config/eww";
       nstatus = "sudo git -C /etc/nixos status";
       nadd = "sudo git -C /etc/nixos add -A";
-      ncommit = "sudo git -C /etc/nixos commit";
+      ncommit = "sudo git -c user.name='ttpanna' -c user.email='299210729+ttpanna@users.noreply.github.com' commit";
       npush = "sudo env SSH_AUTH_SOCK=$SSH_AUTH_SOCK GIT_SSH_COMMAND='ssh -o UserKnownHostsFile=/home/giovaku/.ssh/known_hosts' git -C /etc/nixos push";
       npull = "sudo env SSH_AUTH_SOCK=$SSH_AUTH_SOCK GIT_SSH_COMMAND='ssh -o UserKnownHostsFile=/home/giovaku/.ssh/known_hosts' git -C /etc/nixos pull";  
       nlog = "sudo git -C /etc/nixos log --oneline";
