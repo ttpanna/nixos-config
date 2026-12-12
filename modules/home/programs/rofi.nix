@@ -4,7 +4,7 @@
 {
   programs.rofi = {
     enable = true;
-    package = pkgs.rofi-wayland;
+    package = pkgs.rofi;
 
     location = "center";
     font = "JetBrainsMono Nerd Font 11";
