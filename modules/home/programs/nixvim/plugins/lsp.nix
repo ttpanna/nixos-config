@@ -1,7 +1,8 @@
+
 { ... }:
 
 {
-  programs.nixvim.lsp = {
+  programs.nixvim.plugins.lsp = {
     enable = true;
 
     servers = {
