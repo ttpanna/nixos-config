@@ -23,6 +23,7 @@
     pi-coding-agent
     wl-clipboard
     bat
+    ripgrep
   ];
 }
 

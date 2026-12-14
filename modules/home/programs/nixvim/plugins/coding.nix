@@ -7,6 +7,7 @@
     autoInstall.enable = true;
 
     settings = {
+      notify_no_formatters = false;
       format_on_save = {
         timeout_ms = 500;
         lsp_format = "fallback";
