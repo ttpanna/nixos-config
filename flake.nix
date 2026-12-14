@@ -25,15 +25,21 @@
       url = "github:shadowww-dev/DarkShadowShell";
     };
   }; 
-
-    outputs = { self, nixpkgs, home-manager, plasma-manager, silentSDDM, darkshadowshell, ... }: {
+    
+    nixvim = {
+  	url = "github:nix-community/nixvim";
+  	inputs.nixpkgs.follows = "nixpkgs";
+	};
+    outputs = { self, nixpkgs, home-manager, plasma-manager, silentSDDM, darkshadowshell, nixvim,  ... }: {
     nixosConfigurations.ideapad = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
       modules = [
         home-manager.nixosModules.home-manager
         ({ ... }: {
-          home-manager.sharedModules = [ plasma-manager.homeModules.plasma-manager ];
+          home-manager.sharedModules = [ plasma-manager.homeModules.plasma-manager
+	  nixvim.homeModules.nixvim
+	  ];
         })
         silentSDDM.nixosModules.default
         darkshadowshell.nixosModules.default
