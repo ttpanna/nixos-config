@@ -55,7 +55,7 @@ local editor      = "codium"
 --
 hl.on("hyprland.start", function()
     hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("sleep 1 && hyprctl hyprpaper wallpaper 'eDP-1,/etc/nixos/assets/insta-editor-brightness-20261212-1501.jpg'")
+    hl.exec_cmd("sh -c 'sleep 2; hyprctl hyprpaper wallpaper \"eDP-1,/etc/nixos/assets/insta-editor-brightness-20261212-1501.jpg\"'")
     hl.exec_cmd("eww daemon")
     hl.exec_cmd("waybar")
 end)
