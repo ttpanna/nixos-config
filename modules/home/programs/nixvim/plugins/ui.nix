@@ -18,6 +18,11 @@
         dashboard = {
           enabled = true;
 
+          sections = [
+            { section = "header"; }
+            { section = "keys"; }
+          ];
+
           preset = {
             header = [
 
