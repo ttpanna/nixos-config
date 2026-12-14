@@ -2,7 +2,7 @@
 {
   description = "NixOS configuration for ideapad";
 
-    inputs = {
+  inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager = {
@@ -24,23 +24,33 @@
     darkshadowshell = {
       url = "github:shadowww-dev/DarkShadowShell";
     };
-  }; 
-    
-    nixvim = {
-  	url = "github:nix-community/nixvim";
-  	inputs.nixpkgs.follows = "nixpkgs";
-	};
-    outputs = { self, nixpkgs, home-manager, plasma-manager, silentSDDM, darkshadowshell, nixvim,  ... }: {
+
+    nixvim.url = "github:nix-community/nixvim";
+  };
+
+  outputs = {
+    self,
+    nixpkgs,
+    home-manager,
+    plasma-manager,
+    silentSDDM,
+    darkshadowshell,
+    nixvim,
+    ...
+  }: {
     nixosConfigurations.ideapad = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
       modules = [
         home-manager.nixosModules.home-manager
+
         ({ ... }: {
-          home-manager.sharedModules = [ plasma-manager.homeModules.plasma-manager
-	  nixvim.homeModules.nixvim
-	  ];
+          home-manager.sharedModules = [
+            plasma-manager.homeModules.plasma-manager
+            nixvim.homeModules.nixvim
+          ];
         })
+
         silentSDDM.nixosModules.default
         darkshadowshell.nixosModules.default
         ./configuration.nix
