@@ -1,4 +1,3 @@
-
 {
   description = "NixOS configuration for ideapad";
 
@@ -26,36 +25,39 @@
     };
 
     nixvim.url = "github:nix-community/nixvim";
+    hermes-agent.url = "github:NousResearch/hermes-agent";
   };
 
-  outputs = {
-    self,
-    nixpkgs,
-    home-manager,
-    plasma-manager,
-    silentSDDM,
-    darkshadowshell,
-    nixvim,
-    ...
-  }: {
-    nixosConfigurations.ideapad = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
+  outputs =
+    {
+      self,
+      nixpkgs,
+      hermes-agent,
+      home-manager,
+      plasma-manager,
+      silentSDDM,
+      darkshadowshell,
+      nixvim,
+      ...
+    }:
+    {
+      nixosConfigurations.ideapad = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
 
-      modules = [
-        home-manager.nixosModules.home-manager
+        modules = [
+          home-manager.nixosModules.home-manager
 
-        ({ ... }: {
-          home-manager.sharedModules = [
-            plasma-manager.homeModules.plasma-manager
-            nixvim.homeModules.nixvim
-          ];
-        })
+          ({ ... }: {
+            home-manager.sharedModules = [
+              plasma-manager.homeModules.plasma-manager
+              nixvim.homeModules.nixvim
+            ];
+          })
 
-        silentSDDM.nixosModules.default
-        darkshadowshell.nixosModules.default
-        ./configuration.nix
-      ];
+          silentSDDM.nixosModules.default
+          darkshadowshell.nixosModules.default
+          ./configuration.nix
+        ];
+      };
     };
-  };
 }
-
