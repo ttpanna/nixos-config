@@ -25,11 +25,15 @@
     };
 
     nixvim.url = "github:nix-community/nixvim";
-    hermes-agent.url = "github:NousResearch/hermes-agent";
+
+    hermes-agent = {
+      url = "github:NousResearch/hermes-agent";
+      inputs.nixpkgs.url = "github:NixOS/nixpkgs/f9a75f41be3a74eab55d3a7679d34ad6cc0da977";
+    };
   };
 
   outputs =
-    {
+    inputs@{
       self,
       nixpkgs,
       hermes-agent,
@@ -48,6 +52,11 @@
           home-manager.nixosModules.home-manager
 
           ({ ... }: {
+
+            home-manager.extraSpecialArgs = {
+              inherit inputs;
+            };
+
             home-manager.sharedModules = [
               plasma-manager.homeModules.plasma-manager
               nixvim.homeModules.nixvim

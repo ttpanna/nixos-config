@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./hermes.nix
     ./nixvim
     ./kitty.nix
     ./vscodium.nix
