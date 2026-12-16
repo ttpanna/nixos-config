@@ -35,10 +35,10 @@
     '';
   };
 
-  # Tailscale (VPN mesh per accedere al Meizu e ad AdGuard anche fuori casa)
+  # Tailscale: nodo del tailnet per l'accesso remoto.
   services.tailscale.enable = true;
 
-  # Syncthing (sincronizzazione continua file tra NixOS, Meizu e CMF Phone 2 Pro)
+  # Syncthing: PC come nodo/hub per note e file selezionati.
   services.syncthing = {
     enable = true;
     user = "giovaku";
@@ -47,5 +47,11 @@
     configDir = "/home/giovaku/.config/syncthing";
     openDefaultPorts = true;
   };
-}
 
+  # Jellyfin server: i film e le serie restano sul PC.
+  # Configura le librerie dalla UI dopo l'attivazione.
+  services.jellyfin = {
+    enable = true;
+    openFirewall = true;
+  };
+}
